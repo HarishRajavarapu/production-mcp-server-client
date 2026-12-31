@@ -43,3 +43,15 @@ Roots communicates the client's filesystem boundaries. Server-side path validati
 - No network transport is exposed.
 - The local process operates with the permissions of its operating-system user.
 ```
+## Client Roots
+
+The client registers a Roots callback and shares only the approved
+workspace directory.
+
+The server can request this information through the MCP session.
+
+The server independently validates repository paths against its
+configured workspace directory.
+
+Roots information is advisory and does not replace server-side
+access control.

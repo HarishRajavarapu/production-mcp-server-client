@@ -123,7 +123,15 @@ async def main():
             )
 
             display_result(result)
+                        # Test Client Roots
+            print("\n--- TESTING CLIENT ROOTS ---")
 
+            result = await session.call_tool(
+                "inspect_client_roots",
+                arguments={}
+            )
+
+            display_result(result)
             # --------------------------------------
             # Test Tool 2: Get Article
             # --------------------------------------

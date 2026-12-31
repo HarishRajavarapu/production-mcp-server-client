@@ -1,6 +1,6 @@
 # Production MCP Server and Python Client
 
-A Python implementation of the **Model Context Protocol (MCP)** featuring a developer knowledge server and client. The project demonstrates MCP tools, resources, reusable prompts, STDIO communication, client Roots support, and filesystem access restrictions.
+A Python implementation of the **Model Context Protocol (MCP)** featuring a developer knowledge server and client. This project demonstrates MCP tools, resources, reusable prompts, STDIO communication, client Roots support, and filesystem access restrictions.
 
 ## Features
 
@@ -11,6 +11,7 @@ A Python implementation of the **Model Context Protocol (MCP)** featuring a deve
 | `search_knowledge` | Searches developer knowledge articles. |
 | `get_article` | Retrieves a complete article using its ID. |
 | `analyze_repository` | Analyzes directories inside the approved workspace. |
+| `inspect_client_roots` | Requests and displays workspace roots shared by the MCP client. |
 
 ### MCP Resources
 
@@ -28,7 +29,7 @@ A Python implementation of the **Model Context Protocol (MCP)** featuring a deve
 - STDIO transport using JSON-RPC.
 - Python MCP client using the official MCP SDK.
 - Tool, resource, and prompt discovery.
-- Client-side Roots callback.
+- Client-side Roots callback and server-requested Roots inspection.
 - Filesystem path validation.
 - Basic input validation and error handling.
 
@@ -38,6 +39,8 @@ A Python implementation of the **Model Context Protocol (MCP)** featuring a deve
 flowchart TD
     A[Python MCP Client] -->|STDIO / JSON-RPC| B[MCP Server]
     A --> C[Roots Callback]
+    B -->|list_roots request| C
+    C -->|Approved workspace root| B
     B --> D[Tools]
     B --> E[Resources]
     B --> F[Prompts]
@@ -67,8 +70,10 @@ production-mcp-server-client/
 │   ├── architecture.md
 │   ├── security.md
 │   └── transport_decision.md
+├── screenshots/
 ├── .gitignore
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
 ## Requirements
@@ -120,10 +125,11 @@ It then:
 2. Discovers available tools.
 3. Discovers resources.
 4. Discovers reusable prompts.
-5. Tests tool execution.
-6. Reads resources.
-7. Retrieves a reusable prompt.
-8. Tests filesystem access restrictions.
+5. Requests and receives client Roots.
+6. Tests tool execution.
+7. Reads resources.
+8. Retrieves a reusable prompt.
+9. Tests filesystem access restrictions.
 
 ## Security
 
@@ -133,8 +139,9 @@ It then:
 - Tool inputs receive basic validation.
 - Filesystem errors return generic messages.
 - The client registers a Roots callback to advertise its approved workspace.
+- The server can request and inspect the roots provided by the client.
 
-**Important:** Roots advertises client-approved filesystem locations; server-side path validation independently enforces the workspace boundary.
+**Important:** Roots advertises client-approved filesystem locations. It does not independently enforce filesystem permissions. Server-side path validation separately enforces the workspace boundary.
 
 ## Transport Decision
 
@@ -143,6 +150,10 @@ This project uses STDIO because it is designed for local client-server communica
 Advantages include simple subprocess management and no exposed network port.
 
 For future remote deployments, Streamable HTTP and an appropriate authentication and authorization mechanism would be required.
+
+## Demonstration Screenshots
+
+The `screenshots/` directory contains terminal and project-structure demonstrations.
 
 ## Documentation
 

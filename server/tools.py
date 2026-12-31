@@ -3,6 +3,8 @@ import json
 import logging
 from pathlib import Path
 
+from mcp.server.fastmcp import Context
+
 logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -36,10 +38,7 @@ def register_tools(mcp):
 
     @mcp.tool()
     def search_knowledge(query: str) -> dict:
-        """
-        Search developer knowledge articles by title,
-        content, category, or tags.
-        """
+        """Search developer knowledge articles."""
         query = query.strip()
 
         if not query or len(query) > 200:
@@ -73,9 +72,7 @@ def register_tools(mcp):
 
     @mcp.tool()
     def get_article(article_id: str) -> dict:
-        """
-        Retrieve a complete knowledge article using its ID.
-        """
+        """Retrieve a complete knowledge article using its ID."""
         article_id = article_id.strip().upper()
 
         if not article_id or len(article_id) > 20:
@@ -94,10 +91,7 @@ def register_tools(mcp):
 
     @mcp.tool()
     def analyze_repository(repository_path: str) -> dict:
-        """
-        Analyze basic information about a repository
-        inside the approved workspace directory.
-        """
+        """Analyze a repository inside the approved workspace."""
 
         try:
             requested_path = Path(repository_path)
@@ -144,4 +138,31 @@ def register_tools(mcp):
                     "Repository path is unavailable "
                     "or outside the approved workspace."
                 )
+            }
+
+    @mcp.tool()
+    async def inspect_client_roots(ctx: Context) -> dict:
+        """Request and inspect workspace roots shared by the client."""
+
+        try:
+            result = await ctx.session.list_roots()
+
+            roots = []
+
+            for root in result.roots:
+                roots.append({
+                    "name": root.name,
+                    "uri": str(root.uri)
+                })
+
+            return {
+                "root_count": len(roots),
+                "roots": roots
+            }
+
+        except Exception:
+            logger.exception("Unable to retrieve client roots.")
+
+            return {
+                "error": "Unable to retrieve client roots."
             }

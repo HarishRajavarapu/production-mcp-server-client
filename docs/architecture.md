@@ -63,3 +63,14 @@ Repository analysis is restricted to the server's approved workspace directory.
 
 Paths outside this directory are rejected.
 ```
+## Client Roots Interaction
+
+The MCP client registers a Roots callback that exposes the approved workspace.
+
+The server requests the client-provided roots using
+`ctx.session.list_roots()` through the `inspect_client_roots` tool.
+
+The client returns the approved workspace URI to the server.
+
+The server uses its own filesystem path validation independently
+of the Roots information.
