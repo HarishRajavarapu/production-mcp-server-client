@@ -1,0 +1,30 @@
+
+{
+  "categories": [
+    {
+      "id": "CAT001",
+      "name": "Artificial Intelligence",
+      "description": "AI concepts, intelligent systems, and autonomous agents."
+    },
+    {
+      "id": "CAT002",
+      "name": "MCP",
+      "description": "Model Context Protocol concepts and integrations."
+    },
+    {
+      "id": "CAT003",
+      "name": "Backend Development",
+      "description": "Backend services, REST APIs, and HTTP communication."
+    },
+    {
+      "id": "CAT004",
+      "name": "Development Tools",
+      "description": "Developer tools and version control systems."
+    },
+    {
+      "id": "CAT005",
+      "name": "Programming",
+      "description": "Programming languages and software development fundamentals."
+    }
+  ]
+}

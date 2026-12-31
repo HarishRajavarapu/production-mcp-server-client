@@ -1,0 +1,40 @@
+
+{
+  "articles": [
+    {
+      "id": "KB001",
+      "title": "What is an AI Agent?",
+      "category": "Artificial Intelligence",
+      "content": "An AI agent is a software system that can perceive information, reason about a task, make decisions, and execute actions to achieve a specific goal. AI agents can use language models, external tools, memory, and planning mechanisms.",
+      "tags": ["AI", "Agents", "LLM", "Automation"]
+    },
+    {
+      "id": "KB002",
+      "title": "Introduction to Model Context Protocol",
+      "category": "MCP",
+      "content": "Model Context Protocol (MCP) is an open protocol that allows AI applications to connect with external tools, resources, and prompts through a standardized interface. MCP follows a client-server architecture and uses JSON-RPC for communication.",
+      "tags": ["MCP", "Protocol", "AI", "Integration"]
+    },
+    {
+      "id": "KB003",
+      "title": "Understanding REST APIs",
+      "category": "Backend Development",
+      "content": "REST APIs allow applications to communicate over HTTP. Common HTTP methods include GET for retrieving data, POST for creating data, PUT for updating data, and DELETE for removing data. REST APIs commonly exchange information using JSON.",
+      "tags": ["API", "REST", "HTTP", "Backend"]
+    },
+    {
+      "id": "KB004",
+      "title": "Git and GitHub Fundamentals",
+      "category": "Development Tools",
+      "content": "Git is a distributed version control system used to track changes in source code. GitHub is a platform for hosting Git repositories and collaborating with developers. Common Git commands include init, clone, add, commit, push, pull, and status.",
+      "tags": ["Git", "GitHub", "Version Control"]
+    },
+    {
+      "id": "KB005",
+      "title": "Introduction to Python",
+      "category": "Programming",
+      "content": "Python is a high-level programming language known for its readable syntax and extensive ecosystem. It is widely used in web development, automation, data science, artificial intelligence, and machine learning.",
+      "tags": ["Python", "Programming", "Development"]
+    }
+  ]
+}
